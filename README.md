@@ -16,6 +16,17 @@
 
 ![Near-miss strategies vs benchmarks](reports/final_equity_curves.png)
 
+## Newer studies (October and November 2026)
+This page covers Studies 1 to 3 in detail. I kept testing after that, with the same approach: rules written down first, every result kept.
+
+| Study | What I tested | Result |
+|---|---|---|
+| USD/JPY, V135 to V142 | 8 carry, momentum and yield-curve rules | [0 of 8 passed](reports/specialists/usdjpy/study1_kill_table.md), best Deflated Sharpe 0.37 |
+| Study 5, V143 to V145 | 2 currency risk overlays and 1 month-end flow rule | [0 of 3 passed](reports/study5_kill_table.md) |
+| Study 6, V146 | The turn-of-month effect in stocks | [Failed](reports/study6_kill_table.md), t = 1.84 against 3.0 required |
+
+That makes 146 rules so far, and none I would trust with money. In October 2026 I also started a forward test with fictional money. It proves nothing yet.
+
 ## Why this project is set up the way it is
 The goal was to answer the question honestly, not to produce a good-looking backtest. That meant:
 
@@ -26,7 +37,7 @@ The goal was to answer the question honestly, not to produce a good-looking back
 | Overfitting control | Walk-forward analysis, bootstrap confidence intervals, and the Deflated Sharpe Ratio with N = 92, then cumulative N = 118 and 134 |
 | Mechanical decisions | 7 kill criteria agreed before results were seen; applied by script, none changed afterwards |
 | Full logging | Every run, including every failure, is a row in `research_log.csv` (1,045 rows) |
-| Tested code | 68 unit tests covering no lookahead, cost arithmetic, cash interest, adjusted prices, the risk-mode switch, the synthetic-leverage formula, the Monte Carlo, and FRED release lags |
+| Tested code | More than 400 automated tests covering no lookahead, cost arithmetic, cash interest, adjusted prices, the risk-mode switch, the synthetic-leverage formula, the Monte Carlo, and FRED release lags |
 | Honest reporting | Errors I made along the way are recorded in `PROGRESS.md` (e.g. a sanity-check claim corrected before review) |
 
 ## Repository map
@@ -48,6 +59,7 @@ The goal was to answer the question honestly, not to produce a good-looking back
 | `src/` | `data` (download, validation, synthetic leverage), `engine` (backtester), `strategies`, `metrics`, `validate` (walk-forward, bootstrap, DSR, Monte Carlo), `risk` |
 | `tools/` | One runner per phase and the report generators |
 | `tests/` | Unit tests (`pytest`) |
+| `src/live_usdjpy/`, `deploy/` | Price monitoring and alerts for the USD/JPY forward test, fictional money only |
 | `PROGRESS.md` | Phase-by-phase decision log |
 
 ## Reproduce
@@ -102,7 +114,7 @@ No new ideas. The two near-miss families, P2 multi-asset trend (6/8/10/12 months
 
 ## Scope and rules
 - End-of-day signals only; trades fill at the next open; long-only; leverage only through the listed ETFs.
-- No orders were ever placed and no brokerage was connected.
+- No orders were ever placed. The later USD/JPY monitoring code reads prices from a practice account and has no order code.
 - Limitations: single data source (Yahoo Finance); synthetic leveraged history before 2008–2010; a 5-year validation window; and a 2019–2023 regime that favored US tech and punished long bonds. See section 5 of the final report, and Study 2 above.
 
 ## Credits

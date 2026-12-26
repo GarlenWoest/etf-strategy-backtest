@@ -250,7 +250,7 @@ Goal: fix the research infrastructure before any new hypothesis. There are 7 pri
 - **TrueFX files:** on 2026-10-28 `data/raw/truefx/` did not exist, and no USD/JPY 2019 files were found on the disk. Q4 and Q8 are still pending.
 - **Next:**
   - you download the TrueFX USD/JPY 2019 monthly files to `data/raw/truefx/`, and I rerun the pilot;
-  - Dukascopy email draft: `research/DUKASCOPY_EMAIL_DRAFT.md` (not sent);
+  - Dukascopy email draft (not sent);
   - Databento skipped;
   - Priority 3 waits until the pilot passes.
 
