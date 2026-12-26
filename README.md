@@ -32,7 +32,7 @@ The goal was to answer the question honestly, not to produce a good-looking back
 
 | Practice | How it was applied |
 |---|---|
-| Pre-registration | The strategy list and parameter grids were frozen in `research_log.csv` before any backtest ran (V001–V092; Study 2: V093–V118; Study 3: V119–V134; each committed before its first run) |
+| Pre-registration | The strategy list and parameter grids were frozen in `research_log.csv` before any backtest ran (V001–V092; Study 2: V093–V118; Study 3: V119–V134; each committed before its first run; older notes cite commit IDs from before a message clean-up, see [`COMMIT_IDS.md`](COMMIT_IDS.md)) |
 | Clean data splits | In-sample 2006–2018 for tuning, validation 2019–2023 for selection, holdout 2024+ never opened or downloaded |
 | Overfitting control | Walk-forward analysis, bootstrap confidence intervals, and the Deflated Sharpe Ratio with N = 92, then cumulative N = 118 and 134 |
 | Mechanical decisions | 7 kill criteria agreed before results were seen; applied by script, none changed afterwards |

@@ -118,7 +118,7 @@ _Last updated: 2026-10-28 evening (new development phase: Phase A re-verificatio
 ### Publishing and backup status (verified 2026-10-28)
 - **Public repo** (GarlenWoest/etf-strategy-backtest): pushed by the user.
   - GitHub main = local `3c51573`.
-  - Authors and committers: only the user's noreply address. Commit messages carry Claude's Co-Authored-By trailer.
+  - Authors and committers: only the user's noreply address.
   - The raw vendor quotes were removed from the unpushed history before the push. Two older stale-price examples are still in public history and are reworded going forward.
 - **Private backup** (GarlenWoest/trading-research-paper-log): working.
   - `backup_private.py run` gives BACKUP OK; GitHub private main = `.backup.git` HEAD = `8d11673` (16 files).
